@@ -1,0 +1,7 @@
+# Locally generated ASD-STE100 source and dictionary data
+*.pdf
+*issue-9*.txt
+*word-list*.json
+.cache/
+__pycache__/
+*.pyc

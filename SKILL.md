@@ -14,6 +14,28 @@ Read [references/issue-9-rule-map.md](references/issue-9-rule-map.md) before eac
 For strict vocabulary decisions, consult the official Issue 9 dictionary at:
 `https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf`
 
+Build a private local word index when repeated dictionary lookup is necessary:
+
+```bash
+python3 /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.py
+```
+
+Resolve the script path relative to this `SKILL.md`; do not assume the user's current directory is the skill directory. The script downloads the official PDF to a writable local temporary cache, extracts the dictionary locally, and writes a JSON lookup index outside the skill directory. It requires Poppler's `pdftotext` command. If the user already has an official PDF, pass it with `--pdf /path/to/ASD-STE100_ISSUE9.pdf`. Use `--cache-dir` only when a persistent private cache is necessary.
+
+Use the built-in lookup instead of parsing the JSON manually:
+
+```bash
+python3 /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.py --lookup ensure --lookup check
+```
+
+Never commit, upload, quote in bulk, or redistribute the downloaded PDF, extracted text, or generated word index. Use the index only for local lookup. Retain its source URL and SHA-256 provenance. Rebuild it with `--refresh` when Issue 9 changes at the official URL.
+
+The local index and lookup output record headwords, approval status, part of speech, forms, the printed standard page, and the physical PDF page. They do not replace the entry meanings, alternatives, examples, or help notes in the official PDF. Consult the returned `source_pdf` and `pdf_page` before making a strict vocabulary decision. Extract only that page for inspection when necessary:
+
+```bash
+pdftotext -f PDF_PAGE -l PDF_PAGE -layout SOURCE_PDF -
+```
+
 Treat the official PDF as authoritative. The bundled rule map is a concise working aid, not a replacement for the standard.
 
 Treat the official Issue 9 standard and the bundled rule map as baseline sources. Do not require separate approval to use them.
