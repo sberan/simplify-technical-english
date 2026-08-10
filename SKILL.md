@@ -9,6 +9,16 @@ Use the verified official ASD-STE100 Issue 9 PDF as the authority for writing ru
 
 Official PDF: `https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf`
 
+## Use with Codex or Claude Code
+
+This skill uses the cross-compatible Agent Skills layout. Keep `SKILL.md` and `scripts/` together in one `simplify-technical-english` directory.
+
+- For a personal Codex installation, put the directory in `~/.codex/skills/` and invoke it as `$simplify-technical-english`.
+- For a personal Claude Code installation, put the directory in `~/.claude/skills/` and invoke it as `/simplify-technical-english`.
+- For a project-specific Claude Code installation, put the directory in `.claude/skills/`.
+
+Both agents can also select the skill automatically from its frontmatter description.
+
 ## Get the verified PDF and dictionary index
 
 Resolve the script path relative to this `SKILL.md`. Run it with an absolute path:
@@ -25,7 +35,7 @@ node /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionar
 
 The script requires Node.js 18 or newer and npm. It downloads and verifies the official Issue 9 PDF, installs a pinned PDF.js package in a private writable cache, and builds a local JSON index. It does not require Python, Poppler, a browser, or native PDF-rendering packages.
 
-If a Codex sandbox blocks first-use downloads, request network access for `registry.npmjs.org` and `www.asd-ste100.org`, then run the command again. Use `--pdf PATH` for an existing verified copy. Use `--cache-dir PATH` only when a persistent private cache is necessary.
+If an agent sandbox blocks first-use downloads, request network access for `registry.npmjs.org` and `www.asd-ste100.org`, then run the command again. Use `--pdf PATH` for an existing verified copy. Use `--cache-dir PATH` only when a persistent private cache is necessary.
 
 Use the returned `source_pdf` and `pdf_page` to inspect the applicable dictionary entry. Read the applicable Part 1 sections directly from the verified PDF. The JSON index does not include approved meanings, alternatives, examples, or help notes.
 
