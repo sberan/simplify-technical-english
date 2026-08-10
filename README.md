@@ -6,36 +6,38 @@ The skill preserves technical meaning, applies controlled vocabulary and writing
 
 ## Install
 
-Copy this repository into your personal Codex skills directory:
+Copy this repository into your personal Codex skills directory for Codex desktop, Codex CLI, or the Codex IDE extension:
 
 ```text
 ~/.codex/skills/simplify-technical-english
 ```
 
-Start a new Codex thread after installation so the skill is discovered.
+Codex detects installed skills and can activate this skill explicitly with `$simplify-technical-english` or implicitly from its description. If Codex does not detect a changed skill, restart Codex.
 
 ## Contents
 
 - `SKILL.md`: workflow and operating instructions
 - `references/issue-9-rule-map.md`: concise working map of all 53 Issue 9 writing rules
-- `scripts/build_issue9_dictionary.py`: downloads the official PDF and builds a private local lookup index
+- `scripts/build_issue9_dictionary.mjs`: downloads the official PDF and builds a private local lookup index with Node.js
 - `agents/openai.yaml`: display metadata and default prompt
 
 ## Local dictionary index
 
-The repository does not redistribute the ASD-STE100 dictionary. To create a private local index from the official PDF, install Poppler and run:
+The repository does not redistribute the ASD-STE100 dictionary. To create a private local index from the official PDF, use Node.js 18 or newer with npm:
 
 ```bash
-python3 scripts/build_issue9_dictionary.py
+node scripts/build_issue9_dictionary.mjs
 ```
+
+No Python, Poppler, browser, or native PDF-rendering package is required. On first use, the script installs the exact pinned `pdfjs-dist` package into its private writable cache with optional native packages omitted. It verifies the official PDF SHA-256, the installed parser package tree, exact entry counts, and generated index checksums. In a restricted Codex sandbox, allow the one-time connections to `registry.npmjs.org` and `www.asd-ste100.org`. You can avoid the PDF download with `--pdf /path/to/ASD-STE100_ISSUE9.pdf`; an arbitrary PDF is rejected.
 
 Look up one or more words with:
 
 ```bash
-python3 scripts/build_issue9_dictionary.py --lookup ensure --lookup check
+node scripts/build_issue9_dictionary.mjs --lookup ensure --lookup check
 ```
 
-The lookup returns each entry's printed page label and physical PDF page number. The generated PDF, extracted text, and JSON index are stored in a local temporary cache and ignored by Git. Use `--cache-dir` for a persistent private cache. Do not publish or redistribute generated files. The index accelerates lookup but does not replace the official entry meanings, alternatives, examples, or help notes.
+The lookup returns each entry's printed page label and physical PDF page number. The generated PDF, JSON index, npm cache, and pinned parser are stored in a local temporary cache and ignored by Git. Use `--cache-dir` for a persistent private cache. Do not publish or redistribute generated files. The index accelerates lookup but does not replace the official entry meanings, alternatives, examples, or help notes.
 
 ## Authority
 

@@ -17,24 +17,22 @@ For strict vocabulary decisions, consult the official Issue 9 dictionary at:
 Build a private local word index when repeated dictionary lookup is necessary:
 
 ```bash
-python3 /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.py
+node /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.mjs
 ```
 
-Resolve the script path relative to this `SKILL.md`; do not assume the user's current directory is the skill directory. The script downloads the official PDF to a writable local temporary cache, extracts the dictionary locally, and writes a JSON lookup index outside the skill directory. It requires Poppler's `pdftotext` command. If the user already has an official PDF, pass it with `--pdf /path/to/ASD-STE100_ISSUE9.pdf`. Use `--cache-dir` only when a persistent private cache is necessary.
+Resolve the script path relative to this `SKILL.md`; do not assume the user's current directory is the skill directory. The script requires Node.js 18 or newer and npm. It does not require Python, Poppler, a browser, or native PDF-rendering packages. It downloads the official PDF to a writable local temporary cache, extracts the dictionary with a pinned PDF.js package, and writes a JSON lookup index outside the skill directory. On first use, npm installs that exact package into the private cache with optional native packages omitted. The script verifies the official PDF SHA-256, the cached parser package tree, exact entry counts, and index checksums before it writes results. If the user already has the verified official PDF, pass it with `--pdf /path/to/ASD-STE100_ISSUE9.pdf`. Use `--cache-dir` only when a persistent private cache is necessary.
+
+This workflow supports Codex desktop, Codex CLI, and the Codex IDE extension. If a Codex sandbox blocks the one-time package or PDF download, request network access for `registry.npmjs.org` and `www.asd-ste100.org`, then run the command again. The script never writes dependencies or generated dictionary data into the installed skill directory.
 
 Use the built-in lookup instead of parsing the JSON manually:
 
 ```bash
-python3 /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.py --lookup ensure --lookup check
+node /absolute/path/to/simplify-technical-english/scripts/build_issue9_dictionary.mjs --lookup ensure --lookup check
 ```
 
-Never commit, upload, quote in bulk, or redistribute the downloaded PDF, extracted text, or generated word index. Use the index only for local lookup. Retain its source URL and SHA-256 provenance. Rebuild it with `--refresh` when Issue 9 changes at the official URL.
+Never commit, upload, quote in bulk, or redistribute the downloaded PDF or generated word index. Use the index only for local lookup. Retain its source URL and SHA-256 provenance. Use `--refresh` to reacquire the verified Issue 9 PDF. If the official file changes, validate its revision, layout, counts, and checksums before updating this skill.
 
-The local index and lookup output record headwords, approval status, part of speech, forms, the printed standard page, and the physical PDF page. They do not replace the entry meanings, alternatives, examples, or help notes in the official PDF. Consult the returned `source_pdf` and `pdf_page` before making a strict vocabulary decision. Extract only that page for inspection when necessary:
-
-```bash
-pdftotext -f PDF_PAGE -l PDF_PAGE -layout SOURCE_PDF -
-```
+The local index and lookup output record headwords, approval status, part of speech, forms, the printed standard page, and the physical PDF page. They do not replace the entry meanings, alternatives, examples, or help notes in the official PDF. Consult the returned `source_pdf` and `pdf_page` in a PDF viewer before making a strict vocabulary decision.
 
 Treat the official PDF as authoritative. The bundled rule map is a concise working aid, not a replacement for the standard.
 

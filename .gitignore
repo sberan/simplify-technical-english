@@ -1,7 +1,8 @@
 # Locally generated ASD-STE100 source and dictionary data
 *.pdf
-*issue-9*.txt
 *word-list*.json
 .cache/
+node_modules/
+npm-debug.log*
 __pycache__/
 *.pyc
