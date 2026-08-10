@@ -1,0 +1,4 @@
+interface:
+  display_name: "ASD-STE100 Simplified Technical English"
+  short_description: "Validate STE with controlled terminology"
+  default_prompt: "Use $simplify-technical-english to rewrite this procedure against Issue 9 and validate any project vocabulary that needs terminology evidence."
