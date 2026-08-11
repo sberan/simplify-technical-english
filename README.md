@@ -1,52 +1,81 @@
 # ASD-STE100 Simplified Technical English skill
 
-A Codex skill for rewriting, authoring, and auditing technical documentation against ASD-STE100 Simplified Technical English Issue 9.
+You can use this skill in Codex and Claude Code. Use it to write, rewrite, and audit technical documents against ASD-STE100 Issue 9. The skill helps the agent keep the technical meaning and use controlled general vocabulary.
 
-The skill preserves technical meaning, applies controlled vocabulary and writing rules, and requires traceable published evidence for project terminology outside the standard. It does not include or replace the ASD-STE100 standard.
+> The author used the `simplify-technical-english` skill to write this README and do an STE check.
 
-## Install
+## Install for Codex
 
-Copy this repository into your personal Codex skills directory for Codex desktop, Codex CLI, or the Codex IDE extension:
+Clone this repository into your personal Codex skills directory:
 
-```text
-~/.codex/skills/simplify-technical-english
+```bash
+git clone https://github.com/sberan/simplify-technical-english.git ~/.codex/skills/simplify-technical-english
 ```
 
-Codex detects installed skills and can activate this skill explicitly with `$simplify-technical-english` or implicitly from its description. If Codex does not detect a changed skill, restart Codex.
+Invoke the skill as `$simplify-technical-english`. Codex can also select the skill automatically from its description.
 
-## Contents
+## Install for Claude Code
 
-- `SKILL.md`: workflow and operating instructions
-- `references/issue-9-rule-map.md`: concise working map of all 53 Issue 9 writing rules
-- `scripts/build_issue9_dictionary.mjs`: downloads the official PDF and builds a private local lookup index with Node.js
-- `agents/openai.yaml`: display metadata and default prompt
+Clone this repository into your personal Claude Code skills directory:
 
-## Local dictionary index
+```bash
+git clone https://github.com/sberan/simplify-technical-english.git ~/.claude/skills/simplify-technical-english
+```
 
-The repository does not redistribute the ASD-STE100 dictionary. To create a private local index from the official PDF, use Node.js 18 or newer with npm:
+Invoke the skill as `/simplify-technical-english`. Claude Code can also select the skill automatically from its description.
+
+For a project installation, put the repository in this directory:
+
+```text
+<project>/.claude/skills/simplify-technical-english
+```
+
+If an agent does not find a new top-level skill directory, start a new agent session.
+
+## Make the private word list
+
+You must have Node.js 18 or a newer version and npm. Python, Poppler, a browser, and a native PDF renderer are not necessary.
+
+Enter this command:
 
 ```bash
 node scripts/build_issue9_dictionary.mjs
 ```
 
-No Python, Poppler, browser, or native PDF-rendering package is required. On first use, the script installs the exact pinned `pdfjs-dist` package into its private writable cache with optional native packages omitted. It verifies the official PDF SHA-256, the installed parser package tree, exact entry counts, and generated index checksums. In a restricted Codex sandbox, allow the one-time connections to `registry.npmjs.org` and `www.asd-ste100.org`. You can avoid the PDF download with `--pdf /path/to/ASD-STE100_ISSUE9.pdf`; an arbitrary PDF is rejected.
+The first time that you enter the command, the script does these tasks:
 
-Look up one or more words with:
+1. It downloads the official Issue 9 PDF.
+2. It makes sure that the PDF has the required SHA-256.
+3. It installs the pinned PDF.js package in a private writable cache.
+4. It makes a private JSON word list.
+5. It makes sure that the word list has the correct entry counts and checksums.
+
+To find dictionary entries, put `--lookup` before each word:
 
 ```bash
 node scripts/build_issue9_dictionary.mjs --lookup ensure --lookup check
 ```
 
-The lookup returns each entry's printed page label and physical PDF page number. The generated PDF, JSON index, npm cache, and pinned parser are stored in a local temporary cache and ignored by Git. Use `--cache-dir` for a persistent private cache. Do not publish or redistribute generated files. The index accelerates lookup but does not replace the official entry meanings, alternatives, examples, or help notes.
+To use an existing copy of the official PDF, use `--pdf PATH`. If the PDF has a different SHA-256, the script does not use it. To keep the cache in a specified directory, use `--cache-dir PATH`.
 
-## Authority
+Do not publish the downloaded PDF or the generated word list. The word list helps with dictionary searches, but it does not contain the approved meanings, alternatives, examples, or help notes. Read these items in the verified PDF.
 
-The authoritative source is the official ASD-STE100 Issue 9 publication:
+## Repository content
 
-https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf
+- `SKILL.md` contains the agent instructions.
+- `scripts/build_issue9_dictionary.mjs` makes the private word list with Node.js.
+- `agents/openai.yaml` contains Codex display metadata and the default prompt. This file is only for Codex.
 
-The bundled rule map is a paraphrased working aid. Consult the official publication for exact rule wording, dictionary entries, approved meanings, examples, and help notes.
+## Authority and limits
 
-## Status
+The [official ASD-STE100 Issue 9 PDF](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf) is the authority. This repository does not include or replace that publication.
 
-The skill structure passed the Codex skill validator. It is an independent tool and is not an official ASD-STE100 publication or certification.
+This skill is not an official ASD-STE100 publication. It does not give formal certification.
+
+## Source register
+
+| Source | Authority and revision | Location | Approved scope | Used for |
+|---|---|---|---|---|
+| ASD-STE100 Issue 9 | ASD, 2025-01-15 | [Official PDF](https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf) | Writing rules and general vocabulary | README authoring and vocabulary checks |
+
+No additional terminology sources used.
