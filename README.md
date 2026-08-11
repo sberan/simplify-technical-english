@@ -1,12 +1,32 @@
 # ASD-STE100 Simplified Technical English skill
 
-You can use this skill in Codex and Claude Code. Use it to write, rewrite, and audit technical documents against ASD-STE100 Issue 9. The skill helps the agent keep the technical meaning and use controlled general vocabulary.
-
 ASD-STE100 Simplified Technical English is a controlled natural language and an international standard for technical documentation. It uses writing rules and a controlled dictionary to make technical text easier to understand. [Learn more about ASD-STE100](https://www.asd-ste100.org/about_STE.html).
+
+You can use this skill in Codex and Claude Code. Use it to write, rewrite, and audit technical documents against ASD-STE100 Issue 9. The skill helps the agent keep the technical meaning and use controlled general vocabulary.
 
 > The author used the `simplify-technical-english` skill to write this README.
 
-## Install for Codex
+## Installation
+
+Give this instruction to your agent harness:
+
+> Install the skill from `https://github.com/sberan/simplify-technical-english`.
+
+## Usage
+
+Use this skill to write, rewrite, audit, or rewrite and audit technical documents.
+
+You can use these examples in Codex and Claude Code.
+
+Examples:
+
+- `Write this procedure in ASD-STE100 Simplified Technical English.`
+- `Rewrite this technical description in STE.`
+- `Audit this safety instruction against ASD-STE100 Issue 9.`
+- `Rewrite and audit this document in controlled technical English.`
+- `Examine this document and identify the applicable ASD-STE100 Issue 9 rules.`
+
+## Agent instructions: Codex
 
 Clone this repository into your personal Codex skills directory:
 
@@ -16,7 +36,7 @@ git clone https://github.com/sberan/simplify-technical-english.git ~/.codex/skil
 
 Invoke the skill as `$simplify-technical-english`. Codex can also select the skill automatically from its description.
 
-## Install for Claude Code
+## Agent instructions: Claude Code
 
 Clone this repository into your personal Claude Code skills directory:
 
